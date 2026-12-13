@@ -13,7 +13,8 @@
 </p>
 
 <p align="center">
-  <b><a href="https://youtu.be/3zk7qT2mFZs">▶ Watch the demo</a></b> ·
+  <b><a href="https://videoto3d.krisgarg.in/">🌐 videoto3d.krisgarg.in</a></b> ·
+  <b><a href="https://youtu.be/3zk7qT2mFZs">▶ Watch the 4:40 demo</a></b> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#measured-not-promised">Measured results</a> ·
   <a href="#how-a-video-becomes-a-world">How it works</a> ·
@@ -22,6 +23,7 @@
 </p>
 
 <p align="center">
+  <a href="https://videoto3d.krisgarg.in/"><img src="https://img.shields.io/badge/website-videoto3d.krisgarg.in-ffa526" alt="Website: videoto3d.krisgarg.in"></a>
   <a href="https://github.com/krisgarg25/Drone_Phone_video_to_playable_3d_world/actions/workflows/ci.yml"><img src="https://github.com/krisgarg25/Drone_Phone_video_to_playable_3d_world/actions/workflows/ci.yml/badge.svg" alt="CI: fast suites"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/python-3.12%20%7C%203.10-3776AB?logo=python&logoColor=white" alt="Python 3.12 and 3.10">
@@ -98,8 +100,10 @@ is kept in a separate file ([`results/`](results/)).
 
 ## See it running
 
-Frames from the [demo video](https://youtu.be/3zk7qT2mFZs): the Ground Control Station
-working on the scan of one 12 second drone clip. Screen recordings, not mock-ups.
+Frames from the [4:40 demo film](https://youtu.be/3zk7qT2mFZs) ([chapters and notes](https://videoto3d.krisgarg.in/demo/)):
+the Ground Control Station working on the scan of one 12 second drone clip. Screen
+recordings, not mock-ups. Think you can tell the render from the real frame?
+[Take the ten-pair test](https://videoto3d.krisgarg.in/real-or-rendered/).
 
 <table>
   <tr>
@@ -280,7 +284,8 @@ To record with pose priors from the phone itself:
 ```
 
 Open the HTTPS link it prints on a phone on the same Wi-Fi. The page shows live coverage
-while you scan. Full guide: [docs/PHONE_CAPTURE.md](docs/PHONE_CAPTURE.md).
+while you scan. Full guides: [docs/PHONE_CAPTURE.md](docs/PHONE_CAPTURE.md) and
+[how to film for 3D reconstruction](https://videoto3d.krisgarg.in/capture-guide/).
 
 ## Ground Control Station
 
@@ -330,6 +335,8 @@ and selected with `--application`.
 | **Archaeology and heritage** | Cross-sections, hillshade, and an archive record of how the scan was made. |
 | **Digital twins** | Layered visual, geometric and evidence views, packaged for other engines. |
 
+Each profile has its own page on the website, with the tools, presets, deliverables and
+acceptance checks it uses: [videoto3d.krisgarg.in/applications](https://videoto3d.krisgarg.in/applications/).
 Requirements for each are written up in
 [docs/APPLICATION_PLAYBOOKS.md](docs/APPLICATION_PLAYBOOKS.md).
 
@@ -376,6 +383,7 @@ tools/               Vendored COLMAP, ffmpeg, splat-transform, navmesh baker
 docs/                Capture guide, application playbooks, readiness evidence
 results/             Blinded A/B stacks, texture comparisons, critic verdicts
 video_production/    How the demo film was made
+website/             videoto3d.krisgarg.in: generator, pictures, checks (see website/README.md)
 ```
 
 ## Tests and CI

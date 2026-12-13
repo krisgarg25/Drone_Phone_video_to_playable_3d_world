@@ -12,7 +12,7 @@ authors:
   - family-names: "Garg"
     given-names: "Kris"
 repository-code: "https://github.com/krisgarg25/Drone_Phone_video_to_playable_3d_world"
-url: "https://github.com/krisgarg25/Drone_Phone_video_to_playable_3d_world"
+url: "https://videoto3d.krisgarg.in/"
 license: MIT
 keywords:
   - 3D Gaussian Splatting
@@ -25,3 +25,5 @@ keywords:
   - digital twin
   - collision mesh
   - PlayCanvas
+  - drone video to 3D model
+  - video to 3D
