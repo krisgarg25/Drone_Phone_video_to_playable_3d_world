@@ -1,7 +1,22 @@
 # Launch checklist: videoto3d.krisgarg.in
 
-Steps that need your own accounts. Everything else (the site, Pages, the workflow, IndexNow
-pings, verification files, sitemap) is already in the repository.
+## Status on 2026-12-13
+
+| Step | State |
+|---|---|
+| Cloudflare CNAME `videoto3d` → `krisgarg25.github.io`, DNS only | Done |
+| GitHub Pages: custom domain, certificate approved, HTTPS enforced | Done |
+| GitHub: description, homepage, 20 topics, social preview | Done |
+| Google Search Console (krisgarg25@gmail.com): URL-prefix property verified (HTML file), sitemap submitted, indexing requested for `/`, `/demo/`, `/real-or-rendered/`, `/how-it-works/`, `/install/` | Done |
+| Rich Results Test on `/demo/`: Videos, Breadcrumbs, Image Metadata all valid | Done |
+| Bing Webmaster Tools (krisgarg25@gmail.com): verified (XML file), sitemap submitted | Done |
+| Yandex Webmaster (krisgarg25@gmail.com): verified (HTML file), all 20 pages sent to Reindex. Its sitemap tool is read-only for now; `robots.txt` declares the sitemap, as Yandex asks | Done |
+| IndexNow (indexnow.org, Bing, Yandex): all 20 URLs accepted; the workflow pings again on every deploy | Done |
+| Brave Search: `/`, `/demo/`, `/real-or-rendered/`, `/how-it-works/` submitted | Done |
+| YouTube description, chapters, tags, category (section 7) | Yours to paste |
+| Links from elsewhere (section 8) | Yours to post |
+
+The sections below are the reference for each step, for re-doing or for the next site.
 
 ## 1. DNS, in Cloudflare (2 minutes)
 
