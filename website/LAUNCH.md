@@ -61,8 +61,8 @@ every deploy (see the `indexnow` job in `.github/workflows/pages.yml`).
 ## 4. Yandex Webmaster
 
 <https://webmaster.yandex.com> → Add site → `https://videoto3d.krisgarg.in/` → choose **HTML file**.
-Yandex gives a per-site file like `yandex_0123456789abcdef.html`; add it to `VERIFY` in
-`website/build.py` (name → its exact contents), push, and press Check. Then **Indexing → Sitemap
+Yandex gives a per-site file; this site's, `yandex_9f127b73ab57e63e.html`, is already in `VERIFY`
+in `website/build.py`. If Yandex ever issues a new one, replace it there, push, and press Verify. Then **Indexing → Sitemap
 files** → add the sitemap. IndexNow already covers Yandex.
 
 ## 5. Brave Search

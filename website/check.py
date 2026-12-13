@@ -76,8 +76,8 @@ def main():
     pages = sorted(OUT.rglob("*.html"))
     for f in pages:
         rel = "/" + f.relative_to(OUT).as_posix().replace("index.html", "")
-        if f.name.startswith("google") and f.stat().st_size < 200:
-            continue
+        if f.name.startswith(("google", "yandex_")) and f.stat().st_size < 400:
+            continue  # search-engine verification stubs
         p = Page()
         p.feed(f.read_text(encoding="utf-8"))
         is404 = f.name == "404.html"

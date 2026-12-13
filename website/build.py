@@ -415,6 +415,9 @@ MANIFEST = {
 VERIFY = {
     "googled5d37e0bdf84eec1.html": "google-site-verification: googled5d37e0bdf84eec1.html",
     "BingSiteAuth.xml": '<?xml version="1.0"?>\n<users>\n\t<user>D54727EB21B3798EB16529E80094C7C3</user>\n</users>\n',
+    # Yandex issues one file per site (webmaster.yandex.com, site https://videoto3d.krisgarg.in).
+    "yandex_9f127b73ab57e63e.html": ('<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n'
+                                     '</head>\n<body>Verification: 9f127b73ab57e63e</body>\n</html>\n'),
 }
 
 
