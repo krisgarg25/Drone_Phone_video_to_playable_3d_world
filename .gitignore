@@ -22,6 +22,9 @@ videos/**
 work/
 scratch/
 
+# --- Website build output (python website/build.py) ---
+_site/
+
 # --- tools/: keep binaries, exclude redundant archives (over GitHub's 100MB/file limit) ---
 tools/colmap.zip
 tools/ffmpeg.zip

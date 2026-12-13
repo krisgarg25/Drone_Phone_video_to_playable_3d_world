@@ -1,0 +1,94 @@
+# Builds the website in website/ and publishes it to GitHub Pages at
+# https://videoto3d.krisgarg.in, then tells IndexNow (Bing, Yandex, Naver, Seznam and
+# the other participating engines) which pages to recrawl.
+#
+# The build is standard-library Python; pictures and share cards are made locally by
+# website/make_assets.py and committed. The demo film comes from docs/media/demo.mp4.
+# Git LFS is not fetched: the site needs none of it.
+name: Website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+      - "docs/media/demo.mp4"
+      - "results/blinded/rocks_AB_*"
+      - "results/pair_key_rocks.json"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+    inputs:
+      indexnow:
+        description: "Ping IndexNow after deploying"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build
+        run: python website/build.py --out _site
+      - name: Check links, titles, descriptions and structured data
+        run: python website/check.py _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  indexnow:
+    needs: deploy
+    if: github.event_name == 'push' || inputs.indexnow
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: website
+      - name: Ping IndexNow
+        # Fails soft: a ping is a hint to crawlers, never a reason to mark a deploy red.
+        continue-on-error: true
+        run: |
+          python3 - <<'EOF'
+          import json, re, sys, urllib.request
+          sys.path.insert(0, "website")
+          src = open("website/build.py", encoding="utf-8").read()
+          key = re.search(r'INDEXNOW_KEY = "([0-9a-f]{32})"', src).group(1)
+          host = "videoto3d.krisgarg.in"
+          # Page paths without importing content.py (it reads results/, which is not checked out here).
+          text = open("website/content.py", encoding="utf-8").read()
+          paths = ["/"] + sorted(set(re.findall(r'path=f?"(/[a-z0-9/{}\-\[\]\'_.]*/)"', text)) - {"/"})
+          slugs = re.findall(r'slug="([a-z0-9-]+)"', text)
+          urls = [f"https://{host}{p}" for p in paths if "{" not in p] + [f"https://{host}/applications/{s}/" for s in slugs]
+          body = json.dumps({"host": host, "key": key, "keyLocation": f"https://{host}/{key}.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          try:
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  print(f"IndexNow: HTTP {r.status} for {len(urls)} URLs")
+          except urllib.error.HTTPError as e:
+              print(f"IndexNow: HTTP {e.code} {e.reason} (403 means the key file is not reachable on {host} yet)")
+              sys.exit(1)
+          EOF

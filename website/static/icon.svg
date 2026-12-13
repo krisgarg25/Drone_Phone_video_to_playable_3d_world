@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Video to 3D</title>
+  <rect width="64" height="64" rx="14" fill="#0b0c10"/>
+  <path d="M32 12 50 22.5 32 33 14 22.5Z" fill="#ffa526"/>
+  <path d="M14 22.5 32 33v20.5L14 43Z" fill="#eef1f6"/>
+  <path d="M50 22.5 32 33v20.5L50 43Z" fill="#6f7888"/>
+</svg>
